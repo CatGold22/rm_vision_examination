@@ -1,0 +1,9 @@
+build/
+install/
+log/
+*.o
+*.exe
+*.pyc
+__pycache__/
+.vscode/
+*.swp

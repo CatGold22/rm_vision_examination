@@ -1,0 +1,13 @@
+rm_vision_node:
+  ros__parameters:
+    # 相机内参 (按行展开的3x3矩阵)
+    camera_matrix: [800.0, 0.0, 320.0, 0.0, 800.0, 240.0, 0.0, 0.0, 1.0]
+    # 畸变系数 (k1, k2, p1, p2, k3)
+    dist_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
+    # 装甲板物理尺寸 (单位：米)
+    armor_width: 0.1
+    armor_height: 0.05
+    # YOLO 置信度阈值 (调参用)
+    conf_threshold: 0.8
+    # 模型路径
+    model_path: "best.onnx"
