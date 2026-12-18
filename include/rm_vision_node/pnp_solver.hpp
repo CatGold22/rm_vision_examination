@@ -5,15 +5,15 @@
 // 检查这里有没有 struct PnPResult
 struct PnPResult {
     bool success = false;
-    cv::Mat rvec;
-    cv::Mat tvec;
+    cv::Mat rvec;//旋
+    cv::Mat tvec;//平
     double reproj_error = 0.0;
 };
 
 class PnpSolver {
 public:
     PnpSolver(cv::Mat camera_matrix, cv::Mat dist_coeffs, double armor_width, double armor_height);
-    PnPResult solve(const std::vector<cv::Point2f>& detected_2d_points);
+    PnPResult solve(const std::vector<cv::Point2f>& detected_2d_points);//验证
 
 private:
     cv::Mat camera_matrix_;

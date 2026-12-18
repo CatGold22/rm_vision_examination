@@ -34,6 +34,9 @@ add_executable(rm_vision_node
   src/filter.cpp
 )
 
+##去哪里找头文件
+##PUBLIC：权限修饰符
+##${CMAKE_CURRENT_SOURCE_DIR}：代表当前 CMakeLists.txt 文件所在的那个绝对路径（也就是 rm_vision_node 文件夹）
 target_include_directories(rm_vision_node PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
@@ -41,11 +44,11 @@ target_include_directories(rm_vision_node PUBLIC
 
 
 
-# 5. 链接 OpenCV 库 (没有这行，cv::solvePnP 会报错)
+# 5. 链接 OpenCV 库 (没有这行，cv::solvePnP 会报错)（链接，顾名思义，连接函数具体实现）
 target_link_libraries(rm_vision_node ${OpenCV_LIBS}
 openvino::runtime)  # 加上这行链接库
 
-# 6. 绑定 ROS2 依赖
+# 6. 绑定 ROS2 依赖（作用顾名思义：将某某和某某绑定，绑定头头）
 ament_target_dependencies(rm_vision_node
   rclcpp
   std_msgs

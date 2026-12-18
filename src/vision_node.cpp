@@ -49,8 +49,8 @@ RMVisionNode::RMVisionNode() : Node("rm_vision_node") {
 
     // 5. 启动定时器
     timer_ = this->create_wall_timer(
-        std::chrono::milliseconds(33),
-        std::bind(&RMVisionNode::process_frame, this)
+        std::chrono::milliseconds(100),//读取时间
+        std::bind(&RMVisionNode::process_frame, this)//
     );
     
     RCLCPP_INFO(this->get_logger(), "视觉节点已启动，正在处理视频...");
@@ -107,12 +107,12 @@ void RMVisionNode::process_frame() {
 
     // 2. 动态调参
     double current_conf = this->get_parameter("conf_threshold").as_double();//把当前 conf_threshold 的值读出来，转成 double
-    yolo_->setConfidenceThreshold(current_conf);//请看 yolo_detector.hpp 的 setConfidenceThreshold 函数，里面会把 conf_threshold_ 改成新的值
+    yolo_->setConfidenceThreshold(current_conf);//请看 yolo_detector.hpp 的 setConfidenceThreshold 函数（26行），里面会把 conf_threshold_ 改成新的值！！！！！！！！！！！！！！！
 
     // 3. YOLO 检测
     YoloResult yolo_res = yolo_->detect(frame);
     if (!yolo_res.detected) {
-        // 没检测到，只发画面，不发坐标
+        // 没检测到，只发画面，不发坐标！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！1
         publish_image(frame);
         return; 
     }
@@ -129,10 +129,10 @@ void RMVisionNode::process_frame() {
 
     // 7. 画框并发布图像
     for (int i = 0; i < 4; i++) {
-        cv::line(frame, yolo_res.points[i], yolo_res.points[(i + 1) % 4], cv::Scalar(0, 255, 0), 2);//cv::line(图像, 起点, 终点, 颜色(BGR), 线宽)
+        cv::line(frame, yolo_res.points[i], yolo_res.points[(i + 1) % 4], cv::Scalar(180, 105, 255), 2);//cv::line(图像, 起点, 终点, 颜色(BGR), 线宽)
     }
     //把重投影误差（0.11px）用红字写在画面的左上角。
-    cv::putText(frame, "Err: " + std::to_string(pnp_res.reproj_error), cv::Point(20, 40), cv::FONT_HERSHEY_SIMPLEX, 1, cv::Scalar(0, 0, 255), 2);//cv::putText(图像, 文本, 坐标, 字体, 字号, 颜色(BGR), 线宽)
+    cv::putText(frame, "Err: " + std::to_string(pnp_res.reproj_error), cv::Point(20, 40), cv::FONT_HERSHEY_SIMPLEX, 1, cv::Scalar(180, 105, 255), 2);//cv::putText(图像, 文本, 坐标, 字体, 字号, 颜色(BGR), 线宽)
     publish_image(frame);
 }
 

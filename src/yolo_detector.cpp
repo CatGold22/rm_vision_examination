@@ -5,11 +5,12 @@
 
 YoloDetector::YoloDetector() {}
 
+//try和catch是用来检查是否异常的
 bool YoloDetector::loadModel(const std::string& model_path, float conf_threshold) {
     try {
-        auto model = core_.read_model(model_path);
+        auto model = core_.read_model(model_path);//看yaml,auto自动类型推倒std::share_ptr ov::Model
         compiled_model_ = core_.compile_model(model, "CPU");//compile编译，core_.compile_model(model, "CPU")：把网络编译成 Intel CPU 专属机器码
-        infer_request_ = compiled_model_.create_infer_request();
+        infer_request_ = compiled_model_.create_infer_request();//创建推理请求对象
         conf_threshold_ = conf_threshold;
         return true;
     }
@@ -24,7 +25,7 @@ bool YoloDetector::loadModel(const std::string& model_path, float conf_threshold
 }
 
 void YoloDetector::setConfidenceThreshold(float new_thres) {
-    conf_threshold_ = new_thres;
+    conf_threshold_ = new_thres;//！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！
 }
 
 YoloResult YoloDetector::detect(cv::Mat& frame) {
@@ -36,13 +37,14 @@ YoloResult YoloDetector::detect(cv::Mat& frame) {
     cv::resize(frame, resized_img, cv::Size(640, 640));
     cv::cvtColor(resized_img, resized_img, cv::COLOR_BGR2RGB);
     
-    // 2. 用 OpenCV 的 blobFromImage 将 NHWC 转成 NCHW，并归一化
-    cv::Mat blob;
-    cv::dnn::blobFromImage(resized_img, blob, 1.0 / 255.0, cv::Size(640, 640), cv::Scalar(), false, false);
+    // 2. 用 OpenCV 的 blobFromImage 将 NHWC（四维张量不同写法）转成 NCHW，并归一化
+    //[Batch, Height, Width, Channel]
+    cv::Mat blob;//装浮点数组，NCHW（四维张量不同写法）
+    cv::dnn::blobFromImage(resized_img, blob, 1.0 / 255.0, cv::Size(640, 640), cv::Scalar(), false, false);//像素从0-255归化到0-1
 
     // 3. 构造 OpenVINO 张量 (1, 3, 640, 640)
-    ov::Shape input_shape = {1, 3, 640, 640}; 
-    ov::Tensor input_tensor(ov::element::f16, input_shape);
+    ov::Shape input_shape = {1, 3, 640, 640}; //张量长什么样子
+    ov::Tensor input_tensor(ov::element::f16, input_shape);//装数据
     
     // 4. 手动完成 f32 到 f16 的类型转换 (解决 ParameterMismatch)
     ov::float16* tensor_data = input_tensor.data<ov::float16>();//data<ov::float16>() 返回一个指向它内部内存的指针，类型是 ov::float16*

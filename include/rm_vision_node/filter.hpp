@@ -3,6 +3,7 @@
 #include <opencv2/opencv.hpp>
 #include <deque> // 双端队列，非常适合做滑动窗口
 
+//滑动平均
 class MovingAverageFilter {
 public:
     // 构造函数：传入窗口大小 (比如 5，代表平均最近 5 帧)
